@@ -46,14 +46,26 @@ function renderForm(kind){
  document.getElementById("sm-clear").addEventListener("click",()=>{renderForm(kind)});
 }
 function init(){
- const el=root();if(!el)return;const style=document.createElement("style");style.textContent=`
-.sm-hero{background:linear-gradient(130deg,#14213d,#24528a 62%,#087f8c);color:#fff;border-radius:25px;padding:clamp(24px,4vw,42px);margin-bottom:20px}.sm-hero h2{font-size:clamp(29px,4vw,45px);margin:12px 0}.sm-hero p{max-width:850px}.sm-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}.sm-stats div{background:#ffffff18;border:1px solid #ffffff35;border-radius:15px;padding:14px}.sm-stats strong{display:block;font-size:30px}.sm-stats span{font-size:12px}.sm-indicators{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.sm-indicators>div{border:1px solid var(--line);border-radius:14px;padding:15px;display:grid;grid-template-columns:18px 1fr;gap:5px 9px;align-items:center}.sm-indicators strong{grid-column:2;font-size:20px;color:var(--navy)}.sm-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#9aa7b2}.sm-dot.green{background:#27965b}.sm-dot.yellow{background:#e2a323}.sm-dot.red{background:#c44747}.sm-dot.neutral{background:#9aa7b2}.sm-legend{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0;font-size:13px}.sm-legend span{display:flex;align-items:center;gap:7px}.sm-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.sm-question{border:1px solid var(--line);border-radius:15px;padding:16px;margin:12px 0}.sm-question legend{font-weight:700;padding:0 6px}.sm-question legend span{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:#087f8c}.sm-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-top:10px}.sm-options label{border:1px solid var(--line);border-radius:10px;padding:9px;font-size:13px}.sm-options input{width:auto}.sm-notice{background:#fff7e6;border:1px solid #f2d49a;border-radius:12px;padding:13px;margin:14px 0}@media(max-width:600px){.sm-stats{grid-template-columns:1fr}.sm-tabs button{flex:1}.sm-options{grid-template-columns:1fr}}`;
-document.head.appendChild(style);
- el.querySelectorAll("[data-sm-kind]").forEach(b=>b.addEventListener("click",()=>{
-  el.querySelectorAll("[data-sm-kind]").forEach(x=>x.classList.toggle("active",x===b));
+ const el=root();if(!el)return;
+ const search=document.getElementById('sm-center-search');
+ if(search){
+  const rows=[...document.querySelectorAll('#sm-center-list tr')];
+  const count=document.getElementById('sm-center-count');
+  search.addEventListener('input',()=>{
+   const q=search.value.trim().toLocaleLowerCase('es');
+   let visible=0;
+   rows.forEach(row=>{const match=(row.dataset.search+' '+row.textContent).toLocaleLowerCase('es').includes(q);row.hidden=!match;if(match)visible++;});
+   count.textContent=visible+' de '+rows.length+' planteles';
+  });
+ }
+ const style=document.createElement('style');
+ style.textContent='.sm-directory-tools{display:flex;gap:18px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin:12px 0}.sm-directory-tools label{display:block;flex:1;min-width:230px}.sm-directory-tools input{display:block;max-width:480px;margin-top:6px}.sm-directory-table th{background:#edf4f8;color:#173042;position:sticky;top:0}.sm-directory-table tr[hidden]{display:none}.sm-directory-table td:first-child{font-weight:850;color:var(--blue)}.sm-directory-table a{color:#176b8f;font-weight:700}';
+ document.head.appendChild(style);
+ el.querySelectorAll('[data-sm-kind]').forEach(b=>b.addEventListener('click',()=>{
+  el.querySelectorAll('[data-sm-kind]').forEach(x=>x.classList.toggle('active',x===b));
   renderForm(b.dataset.smKind);
  }));
- renderForm("estudiante");
+ renderForm('estudiante');
 }
 document.addEventListener("DOMContentLoaded",init);
 })();
