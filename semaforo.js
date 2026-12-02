@@ -49,13 +49,13 @@ function init(){
  const el=root();if(!el)return;
  const search=document.getElementById('sm-center-search');
  if(search){
-  const rows=[...document.querySelectorAll('#sm-center-list tr')];
+  const rows=[...document.querySelectorAll('#sm-center-list tr, #sm-emsad-list tr')];
   const count=document.getElementById('sm-center-count');
   search.addEventListener('input',()=>{
    const q=search.value.trim().toLocaleLowerCase('es');
    let visible=0;
    rows.forEach(row=>{const match=(row.dataset.search+' '+row.textContent).toLocaleLowerCase('es').includes(q);row.hidden=!match;if(match)visible++;});
-   count.textContent=visible+' de '+rows.length+' planteles';
+   count.textContent=visible+' de '+rows.length+' centros';
   });
  }
  const style=document.createElement('style');
