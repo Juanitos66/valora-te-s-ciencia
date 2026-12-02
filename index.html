@@ -1046,6 +1046,60 @@ select:focus-visible {
  </div>
 </section>
 
+
+<section id="semaforo" class="view">
+ <div class="sm-hero">
+  <span class="tag">OBSERVATORIO EDUCATIVO · TLAXCALA</span>
+  <h2>🚦 Semáforo CECyTE–EMSaD Tlaxcala</h2>
+  <p>Una herramienta institucional para reconocer necesidades, orientar acciones preventivas y dar seguimiento al bienestar de las comunidades educativas, sin etiquetar ni diagnosticar a las personas.</p>
+  <div class="sm-stats">
+   <div><strong>57</strong><span>centros contemplados</span></div>
+   <div><strong>32</strong><span>planteles CECyTE</span></div>
+   <div><strong>25</strong><span>centros EMSaD</span></div>
+  </div>
+ </div>
+ <div class="alert info"><b>Estado del módulo: prototipo de interfaz.</b> Los instrumentos se muestran para revisión. No se recopilan, almacenan ni transmiten respuestas. La aplicación estatal requiere validar el instrumento, confirmar el directorio oficial, aprobar el aviso de privacidad y habilitar el backend institucional seguro.</div>
+ <div class="grid" style="margin-top:18px">
+  <div class="card"><h3>🎯 Propósito</h3><p>Identificar necesidades colectivas de prevención, autocuidado, convivencia y acompañamiento para orientar planes de mejora por centro educativo.</p></div>
+  <div class="card"><h3>👥 Participación</h3><p>Convocatoria censal a estudiantes, docentes y directivos de los centros participantes, con participación voluntaria y salvaguardas específicas para menores de edad.</p></div>
+  <div class="card"><h3>🔁 Seguimiento</h3><p>Diagnóstico inicial y mediciones periódicas para observar cambios, documentar acciones y valorar avances institucionales.</p></div>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <h3>Panel estatal · vista de estructura</h3>
+  <p class="small">Los indicadores permanecerán sin resultados hasta que exista una aplicación autorizada y datos válidos.</p>
+  <div class="sm-indicators">
+   <div><span class="sm-dot neutral"></span><b>Centros con diagnóstico</b><strong>— / 57</strong></div>
+   <div><span class="sm-dot neutral"></span><b>Participación estudiantil</b><strong>Sin datos</strong></div>
+   <div><span class="sm-dot neutral"></span><b>Participación docente</b><strong>Sin datos</strong></div>
+   <div><span class="sm-dot neutral"></span><b>Participación directiva</b><strong>Sin datos</strong></div>
+  </div>
+  <div class="sm-legend"><span><i class="sm-dot green"></i> Condiciones protectoras</span><span><i class="sm-dot yellow"></i> Atención preventiva</span><span><i class="sm-dot red"></i> Necesidad prioritaria</span></div>
+  <p class="small">Los niveles de semáforo no están activados: sus criterios y puntos de corte deberán definirse mediante validación técnica y pilotaje. No se mostrarán clasificaciones públicas de estudiantes ni rankings de centros.</p>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <h3>Explorar los instrumentos propuestos</h3>
+  <p>Selecciona el tipo de participante para revisar los reactivos. La escala de respuesta es: Nunca, Casi nunca, A veces, Casi siempre, Siempre o Prefiero no responder.</p>
+  <div class="sm-tabs">
+   <button class="btn" type="button" data-sm-kind="estudiante">Estudiantes</button>
+   <button class="btn alt" type="button" data-sm-kind="docente">Docentes</button>
+   <button class="btn alt" type="button" data-sm-kind="directivo">Directivos</button>
+  </div>
+  <div id="sm-form"></div>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <h3>Principios éticos y de confidencialidad</h3>
+  <ul>
+   <li>Recabar únicamente la información estrictamente necesaria; no solicitar nombres, CURP, matrícula, teléfono ni relatos identificables en el diagnóstico general.</li>
+   <li>Presentar resultados agregados y restringir la consulta institucional mediante perfiles y permisos.</li>
+   <li>Suprimir resultados de grupos pequeños cuando exista riesgo de reidentificación.</li>
+   <li>Separar cualquier solicitud individual de ayuda del diagnóstico estadístico y dirigirla a personal autorizado mediante una ruta de atención segura.</li>
+   <li>Obtener autorizaciones, consentimiento y asentimiento que correspondan antes del levantamiento; informar propósito, voluntariedad, uso, conservación y límites de confidencialidad.</li>
+   <li>Ante una situación de peligro, activar la ruta institucional de protección; el semáforo no sustituye atención humana ni profesional.</li>
+  </ul>
+ </div>
+ <div class="alert"><b>Próxima fase para habilitar la operación:</b> validar los tres instrumentos, cargar y verificar el catálogo oficial de los 57 centros, aprobar el protocolo de protección de datos, configurar tablas y permisos en Supabase, probar con datos ficticios y realizar un pilotaje autorizado.</div>
+</section>
+
 </main>
 
 <footer>
@@ -1079,7 +1133,7 @@ const DIMS=["Ser consciente","Cuidarme","Identificar riesgos","Elegir","Necesito
 let answers={},lastAssessment=null;
 
 function nav(){
- const items=[["inicio","Inicio"],["emociones","ABC emociones"],["problema","Problema"],["datos","Datos"],["metodologia","Metodología"],["casos","Casos"],["radar","Mi Radar"],["prepost","Pre/Post"],["acciones","Acciones"],["apoyo","Red de apoyo"],["ayuda","¿Necesitas ayuda?"],["desafio","Desafío S-Ciencia"],["impacto","Impacto"],["viabilidad","Viabilidad"],["config","Configuración"],["jurado","Jurado"]];
+ const items=[["inicio","Inicio"],["emociones","ABC emociones"],["problema","Problema"],["datos","Datos"],["metodologia","Metodología"],["casos","Casos"],["radar","Mi Radar"],["prepost","Pre/Post"],["acciones","Acciones"],["apoyo","Red de apoyo"],["ayuda","¿Necesitas ayuda?"],["desafio","Desafío S-Ciencia"],["impacto","Impacto"],["viabilidad","Viabilidad"],["config","Configuración"],["semaforo","Semáforo CECyTE"],["jurado","Jurado"]];
  document.getElementById("nav").innerHTML=items.map(x=>`<button onclick="go('${x[0]}')">${x[1]}</button>`).join("");
 }
 
@@ -1265,6 +1319,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js",{update
 <script src="v5.js"></script>
 <script src="jurado.js"></script>
 <script src="ayuda.js"></script>
+<script src="semaforo.js"></script>
 <script src="app-install.js"></script>
 </body>
 </html>
